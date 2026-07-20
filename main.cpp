@@ -20,6 +20,8 @@ struct Node {
     Node* next;
 };
 
+// ===== STUDENT START =====
+
 // INSERT FRONT
 Node* insertFront(Node* head, int value) {
     Node* newNode = new Node;
@@ -40,6 +42,8 @@ void display(Node* head) {
 
     cout << "NULL\n";
 }
+
+// ===== STUDENT END =====
 
 // DILARANG MENGUBAH KODE DI BAWAH INI
 int main() {
