@@ -1,0 +1,23 @@
+name: Linked List Debug
+
+on:
+  push:
+
+jobs:
+
+  grading:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - name: Generate student.cpp
+        run: python3 extract.py
+
+      - name: Compile
+        run: g++ checker.cpp -o app
+
+      - name: Run
+        run: ./app
