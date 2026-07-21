@@ -1,23 +1,29 @@
-name: Linked List Debug
+name: Linked List Debug Grading
 
 on:
   push:
+    branches: [ "*" ]
+  pull_request:
+    branches: [ "*" ]
 
 jobs:
-
-  grading:
-
+  grade:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/checkout@v4
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
 
-      - name: Generate student.cpp
+      - name: Extract Student Code
         run: python3 extract.py
 
-      - name: Compile
-        run: g++ checker.cpp -o app
+      - name: Compile Checker
+        run: g++ -std=c++17 checker.cpp -o checker
 
-      - name: Run
-        run: ./app
+      - name: Run Tests
+        run: ./checker

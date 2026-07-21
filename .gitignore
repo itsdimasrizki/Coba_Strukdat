@@ -1,0 +1,8 @@
+# Compiled binaries & local outputs
+app
+*.exe
+*.out
+checker
+
+# Generated files
+student.cpp

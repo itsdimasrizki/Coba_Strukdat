@@ -3,29 +3,30 @@
 using namespace std;
 
 // ==========================================================
-// PRAKTIKUM LINKED LIST TUNGGAL
-
-// SOAL
+// PRAKTIKUM LINKED LIST TUNGGAL: DEBUGGING LAB
 //
-// Program di bawah seharusnya menghasilkan:
+// Tugas:
+// Program di bawah ini seharusnya menghasilkan output:
 // Linked List:
 // 30 -> 20 -> 10 -> NULL
 //
-// Namun program masih memiliki beberapa bug.
-// Perbaiki bug TANPA mengubah fungsi main().
+// Namun, terdapat bug pada fungsi insertFront sehingga
+// linked list tidak terbentuk dengan benar.
+//
+// Perbaiki bug tersebut di dalam fungsi insertFront.
+// DILARANG keras mengubah fungsi main().
 // ==========================================================
+
+// ===== STUDENT START =====
 
 struct Node {
     int data;
-    Node* next;
+    Node* next = nullptr;
 };
-
-// ===== STUDENT START =====
 
 // INSERT FRONT
 Node* insertFront(Node* head, int value) {
     Node* newNode = new Node;
-
     newNode->data = value;
 
     head = newNode;
@@ -35,23 +36,22 @@ Node* insertFront(Node* head, int value) {
 
 // DISPLAY
 void display(Node* head) {
-    while(head != nullptr) {
-        cout << head->data << " -> ";
-        head = head->next;
+    Node* current = head;
+    while (current != nullptr) {
+        cout << current->data << " -> ";
+        current = current->next;
     }
-
     cout << "NULL\n";
 }
 
 // ===== STUDENT END =====
 
-// DILARANG MENGUBAH KODE DI BAWAH INI
 int main() {
     Node* head = nullptr;
 
-    head = insertFront(head,10);
-    head = insertFront(head,20);
-    head = insertFront(head,30);
+    head = insertFront(head, 10);
+    head = insertFront(head, 20);
+    head = insertFront(head, 30);
 
     cout << "Linked List:\n";
     display(head);
