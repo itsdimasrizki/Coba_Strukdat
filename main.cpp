@@ -29,7 +29,7 @@ Node* insertFront(Node* head, int value) {
     Node* newNode = new Node;
     newNode->data = value;
 
-    head = newNode;
+    head == newNode;
 
     return head;
 }
